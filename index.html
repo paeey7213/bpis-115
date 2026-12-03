@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115學年度新生修業與選課導航專區｜國立臺中教育大學 全校不分系學士學位學程</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ntcu: {
+              navy: '#003366',
+              deep: '#0A3D62',
+              gold: '#B8860B',
+              crimson: '#8B2635',
+              light: '#F0F4F8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 行動與平板橫向表格滾動提示陰影 */
+    .table-scroll-wrapper {
+      position: relative;
+    }
+    .table-scroll-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      background: linear-gradient(to left, rgba(248, 250, 252, 0.9), rgba(248, 250, 252, 0));
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .table-scroll-wrapper.has-overflow::after {
+      opacity: 1;
+    }
+    /* 確保觸控按鈕最小高度與點擊回饋 */
+    .touch-target {
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#003366] selection:text-white">
+
+  <!-- 頂部校務快速連結列 -->
+  <div class="bg-[#002244] text-slate-200 text-xs border-b border-[#004080]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="font-medium tracking-wide truncate">National Taichung University of Education</span>
+        <span class="hidden md:inline text-slate-400">|</span>
+        <span class="hidden md:inline text-slate-300">Bachelor Program in Interdisciplinary Studies (BPIS)</span>
+      </div>
+      <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <a href="https://www.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors py-1">中教大首頁</a>
+        <span class="text-slate-500">|</span>
+        <a href="https://bpis.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition-colors py-1">不分系學程官網</a>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <a href="https://ecourse.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex text-amber-300 font-semibold hover:underline items-center gap-1 py-1">
+          <i data-lucide="search" class="w-3 h-3"></i> 開課資訊查詢系統
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主機構標頭與導覽列 -->
+  <header class="bg-[#003366] text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 sm:py-4 gap-3">
+        <!-- 校徽與系所標題 -->
+        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white text-[#003366] flex flex-col items-center justify-center shrink-0 shadow-xs border-2 border-[#B8860B]">
+            <span class="text-[11px] sm:text-xs font-black tracking-tighter leading-none">NTCU</span>
+            <span class="text-[9px] sm:text-[10px] font-extrabold tracking-tight text-[#8B2635] mt-0.5">BPIS</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="text-[11px] sm:text-sm font-medium text-blue-200 truncate">國立臺中教育大學 全校不分系學士學位學程</span>
+              <span class="px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-[#B8860B] text-white shrink-0">115學年度入學適用</span>
+            </div>
+            <h1 class="text-base sm:text-2xl font-bold tracking-tight text-white mt-0.5 truncate">
+              新生修業與選課導航專區
+            </h1>
+          </div>
+        </div>
+
+        <!-- 桌面／平板快捷外部系統按鈕 + 手機版漢堡選單觸發鈕 -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://ecourse.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#B8860B] hover:bg-[#9A7009] text-white text-xs font-bold shadow-xs transition-colors">
+            <i data-lucide="calendar-search" class="w-4 h-4"></i>
+            <span>中教大開課查詢系統</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+
+          <!-- 行動版選單按鈕 -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="開啟導覽選單"
+            aria-expanded="false"
+            class="md:hidden touch-target inline-flex items-center justify-center w-11 h-11 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors"
+          >
+            <i id="mobileMenuIcon" data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 獨立四大主線導覽列（點擊切換獨立頁面，無一、二、三、四編號，僅保留前置小圖標） -->
+      <nav id="desktopNav" class="hidden md:grid md:grid-cols-4 border-t border-white/15 text-xs lg:text-sm font-medium" aria-label="Main Page Navigation">
+        <button type="button" data-tab-target="section-overview" class="nav-link touch-target px-3 py-3 text-white bg-white/10 border-b-2 border-amber-400 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="award" class="w-4 h-4 text-amber-300 shrink-0"></i>
+          <span>畢業學分總覽 (128學分)</span>
+        </button>
+        <button type="button" data-tab-target="section-courses" class="nav-link touch-target px-3 py-3 text-blue-100 hover:text-white hover:bg-white/10 border-b-2 border-transparent transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="book-open" class="w-4 h-4 text-blue-200 shrink-0"></i>
+          <span>不分系主修與通識明細</span>
+        </button>
+        <button type="button" data-tab-target="section-specialties" class="nav-link touch-target px-3 py-3 text-blue-100 hover:text-white hover:bg-white/10 border-b-2 border-transparent transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="compass" class="w-4 h-4 text-blue-200 shrink-0"></i>
+          <span>19個領域專長測驗與分析</span>
+        </button>
+        <button type="button" data-tab-target="section-systems" class="nav-link touch-target px-3 py-3 text-blue-100 hover:text-white hover:bg-white/10 border-b-2 border-transparent transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="globe" class="w-4 h-4 text-blue-200 shrink-0"></i>
+          <span>校務與開課查詢捷徑</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 手機版展開式導覽選單抽屜 -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden bg-[#002850] border-t border-white/15 px-4 pt-2 pb-4 space-y-1.5 shadow-xl">
+      <button type="button" data-tab-target="section-overview" class="mobile-nav-link touch-target w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-bold text-white bg-white/15 text-left">
+        <i data-lucide="award" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        <span>畢業學分總覽 (128學分)</span>
+      </button>
+      <button type="button" data-tab-target="section-courses" class="mobile-nav-link touch-target w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 text-left">
+        <i data-lucide="book-open" class="w-4 h-4 text-blue-200 shrink-0"></i>
+        <span>不分系主修與通識明細</span>
+      </button>
+      <button type="button" data-tab-target="section-specialties" class="mobile-nav-link touch-target w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 text-left">
+        <i data-lucide="compass" class="w-4 h-4 text-blue-200 shrink-0"></i>
+        <span>19個領域專長測驗與分析</span>
+      </button>
+      <button type="button" data-tab-target="section-systems" class="mobile-nav-link touch-target w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 text-left">
+        <i data-lucide="globe" class="w-4 h-4 text-blue-200 shrink-0"></i>
+        <span>校務與開課查詢捷徑</span>
+      </button>
+
+      <div class="pt-2 mt-2 border-t border-white/15 flex flex-col gap-2">
+        <a href="https://ecourse.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="touch-target flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-[#B8860B] text-white text-xs font-bold shadow-xs">
+          <i data-lucide="calendar-search" class="w-4 h-4"></i>
+          <span>開啟中教大開課資訊查詢系統</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區塊：四大獨立分頁視圖（一次僅顯示一個主線頁面） -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =====================================================================
+         主線頁面 1：畢業學分總覽與修業規定 (128 學分)
+    ====================================================================== -->
+    <section id="section-overview" class="page-section space-y-6">
+      <div class="border-l-4 border-[#003366] pl-3.5 sm:pl-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold tracking-wider text-[#8B2635] uppercase">Graduation Requirements</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 leading-snug">畢業學分總覽與重要修業規定（最低 128 學分）</h2>
+        </div>
+        <!-- 官方總表 PDF 直連按鈕 -->
+        <div class="flex flex-wrap gap-2">
+          <a href="https://drive.google.com/file/d/1Z37L5B5zX1t2j11jY2F5zK01P2w4tC4c/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#003366] hover:bg-[#0A3D62] text-white text-xs font-bold transition-colors shadow-xs">
+            <i data-lucide="file-text" class="w-4 h-4 text-amber-300"></i>
+            <span>115學年度課程架構表 PDF</span>
+          </a>
+          <a href="https://bpis.ntcu.edu.tw/data/1?cate=1" target="_blank" rel="noopener noreferrer" class="touch-target inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-[#003366] border border-[#003366]/30 text-xs font-bold transition-colors">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>不分系官網修業規定專區</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 128 學分四大構成（支援手機卡片 / 桌面表格雙模式切換） -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-[#003366] text-white flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold flex items-center gap-2">
+            <i data-lucide="table" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <span>115學年度全校不分系學士學位學程畢業學分構成表</span>
+          </h3>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold bg-white/15 px-2.5 py-1 rounded">最低畢業：128 學分</span>
+            <!-- 視圖切換按鈕 -->
+            <div class="inline-flex rounded-lg bg-[#002244] p-0.5 border border-white/15" role="group" aria-label="切換學分構成檢視模式">
+              <button type="button" data-view-target="credits" data-mode="card" class="view-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors">
+                卡片
+              </button>
+              <button type="button" data-view-target="credits" data-mode="table" class="view-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors">
+                表格
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 手機版預設：堆疊卡片視圖 -->
+        <div id="creditsCardView" class="p-4 space-y-3 bg-slate-50/60">
+          <!-- 卡片 1 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-slate-500">類別 01</span>
+                <h4 class="text-base font-bold text-slate-900">1. 共同及通識課程</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-900 font-black text-sm shrink-0">28 學分</span>
+            </div>
+            <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-800">細項：共同必修 (2) + 基礎素養 (10) + 通識選修 (16)</p>
+              <p class="text-slate-600 leading-relaxed">校定基礎素養與跨領域博雅通識（含臺中學與跨域課群門檻）</p>
+            </div>
+          </div>
+
+          <!-- 卡片 2 -->
+          <div class="bg-blue-50/50 rounded-xl border border-blue-200 p-4 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-[#8B2635]">本學程核心主修</span>
+                <h4 class="text-base font-bold text-[#003366]">2. 不分系專門課程</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#003366] text-white font-black text-sm shrink-0">45 學分</span>
+            </div>
+            <div class="mt-2.5 pt-2.5 border-t border-blue-200/70 space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-800">細項：系訂必修 (33 學分) + 系訂選修 (12 學分)</p>
+              <p class="text-slate-700 leading-relaxed">科目代碼 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold">AID</code> 開頭，以 <strong>AI 與跨領域科技</strong> 為核心主修</p>
+            </div>
+          </div>
+
+          <!-- 卡片 3 -->
+          <div class="bg-amber-50/50 rounded-xl border border-amber-200 p-4 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-[#B8860B]">畢業證書加註專長</span>
+                <h4 class="text-base font-bold text-[#8B2635]">3. 領域專長課程</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#8B2635] text-white font-black text-sm shrink-0">至少 35 學分</span>
+            </div>
+            <div class="mt-2.5 pt-2.5 border-t border-amber-200/70 space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-800">細項：自全校 19 個領域專長模組中擇一完整修讀</p>
+              <p class="text-slate-700 leading-relaxed">大一下申請核准後開通選課權限，修畢審核通過於<strong>畢業證書加註專長名稱</strong></p>
+            </div>
+          </div>
+
+          <!-- 卡片 4 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-slate-500">類別 04</span>
+                <h4 class="text-base font-bold text-slate-900">4. 自由選修課程</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-900 font-black text-sm shrink-0">至少 20 學分</span>
+            </div>
+            <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-800">細項：外系專業課、師培學程、微學程或校際選課</p>
+              <p class="text-slate-600 leading-relaxed">可依個人興趣彈性探索第二專長或修讀教育學程學分</p>
+            </div>
+          </div>
+
+          <!-- 合計摘要卡 -->
+          <div class="bg-[#003366] text-white rounded-xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold">最低畢業總學分合計</div>
+              <div class="text-[11px] text-blue-200 mt-0.5">28 + 45 + 35 + 20 = 128 學分（超修可計入自由選修）</div>
+            </div>
+            <div class="text-xl font-black text-amber-300 shrink-0">128 學分</div>
+          </div>
+        </div>
+
+        <!-- 桌面版預設：完整多欄表格視圖 -->
+        <div id="creditsTableView" class="hidden table-scroll-wrapper">
+          <div class="overflow-x-auto" data-scroll-container>
+            <table class="w-full min-w-[680px] text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs sm:text-sm">
+                  <th class="py-3 px-4 font-bold w-1/4">課程類別</th>
+                  <th class="py-3 px-4 font-bold w-1/3">學分細項構成</th>
+                  <th class="py-3 px-4 font-bold text-center w-28">規定學分數</th>
+                  <th class="py-3 px-4 font-bold">修課定位與說明</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-bold text-slate-900">1. 共同及通識課程</td>
+                  <td class="py-3.5 px-4 text-slate-700">共同必修 (2) + 基礎素養 (10) + 通識選修 (16)</td>
+                  <td class="py-3.5 px-4 text-center font-black text-slate-900 text-base">28 學分</td>
+                  <td class="py-3.5 px-4 text-slate-600">校定基礎素養與跨領域博雅通識（含臺中學與跨域課群門檻）</td>
+                </tr>
+                <tr class="bg-blue-50/40 hover:bg-blue-50/70">
+                  <td class="py-3.5 px-4 font-bold text-[#003366]">
+                    2. 不分系專門課程
+                    <span class="block text-[11px] font-semibold text-[#8B2635] mt-0.5">（本學程核心主修）</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-slate-800 font-medium">系訂必修 (33 學分) + 系訂選修 (12 學分)</td>
+                  <td class="py-3.5 px-4 text-center font-black text-[#003366] text-base">45 學分</td>
+                  <td class="py-3.5 px-4 text-slate-700">科目代碼 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 text-xs font-bold">AID</code> 開頭，以 <strong>AI 與跨領域科技</strong> 為核心主修</td>
+                </tr>
+                <tr class="bg-amber-50/30 hover:bg-amber-50/60">
+                  <td class="py-3.5 px-4 font-bold text-[#8B2635]">
+                    3. 領域專長課程
+                    <span class="block text-[11px] font-semibold text-[#B8860B] mt-0.5">（畢業證書加註專長）</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-slate-800 font-medium">自全校 19 個領域專長模組中擇一完整修讀</td>
+                  <td class="py-3.5 px-4 text-center font-black text-[#8B2635] text-base">至少 35 學分</td>
+                  <td class="py-3.5 px-4 text-slate-700">大一下申請核准後開通選課權限，修畢審核通過於<strong>畢業證書加註專長名稱</strong></td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-3.5 px-4 font-bold text-slate-900">4. 自由選修課程</td>
+                  <td class="py-3.5 px-4 text-slate-700">外系專業課、師培學程、微學程或校際選課</td>
+                  <td class="py-3.5 px-4 text-center font-black text-slate-900 text-base">至少 20 學分</td>
+                  <td class="py-3.5 px-4 text-slate-600">可依個人興趣彈性探索第二專長或修讀教育學程學分</td>
+                </tr>
+                <tr class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                  <td class="py-3 px-4" colspan="2">最低畢業總學分合計</td>
+                  <td class="py-3 px-4 text-center text-lg font-black text-[#003366]">128 學分</td>
+                  <td class="py-3 px-4 text-xs font-normal text-slate-600">（28 + 45 + 35 + 20 = 128 學分，超修學分可計入自由選修）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 官方重要修業規定與新生常見疑問公告區 -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6">
+        <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
+          <span class="px-2.5 py-0.5 rounded bg-[#8B2635] text-white text-xs font-bold shrink-0">重要修業規定</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">新生必讀 5 大修業與選課規則公告</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-lg bg-amber-50/70 border border-amber-200">
+            <div class="font-bold text-amber-950 flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="calendar-clock" class="w-4 h-4 text-[#B8860B] shrink-0"></i>
+              <span>1. 領域專長申請黃金時程</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-xs">
+              須於<strong>大一下學期（一年級第二學期）註冊日起「兩週內」</strong>填妥領域專長申請表，經學程導師、主任及所選專長系所主任同意後，送教務處辦理核定。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-blue-50/70 border border-blue-200">
+            <div class="font-bold text-[#003366] flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#003366] shrink-0"></i>
+              <span>2. 選課機制與專長選課權限</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-xs">
+              不分系專門課程即為本系主修；<strong>大一下申請領域專長通過後，系統即會開通該專長課程的選課權限</strong>，依開課年級正常選課即可，無需擔心像搶通識一樣選不到課。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="copy-check" class="w-4 h-4 text-slate-700 shrink-0"></i>
+              <span>3. 學分重複採計補足規定</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-xs">
+              若所選「領域專長課程」與「不分系專門課程 (AID)」科目名稱相同，不可重複採計，須由該領域專長所屬學院或學系的其他專業課程<strong>補足至至少 35 學分</strong>。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="languages" class="w-4 h-4 text-slate-700 shrink-0"></i>
+              <span>4. 中文與英文語言畢業門檻</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-xs">
+              <strong>中文能力：</strong>需達基礎級。<br/>
+              <strong>英文能力：</strong>需通過全民英檢（GEPT）中級（含）以上，或多益（TOEIC）550 分（含）以上（或同等級語言檢定）。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-rose-50/60 border border-rose-200 md:col-span-2 lg:col-span-2">
+            <div class="font-bold text-[#8B2635] flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="alert-circle" class="w-4 h-4 text-[#8B2635] shrink-0"></i>
+              <span>5. 師資培育資格重要提醒（非師培學系）</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed text-xs">
+              全校不分系學士學位學程為<strong>「非師資培育學系」</strong>。即使同學的領域專長選擇教育學院或師培學系（如教育行政、特殊教育、數學教育等），也不等於具備師培生資格；若欲取得教師證，仍須另外參加本校師資培育處舉辦之「教育學程甄選」並修畢師培學分（可計入自由選修 20 學分）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         主線頁面 2：不分系專門課程（主修 45 學分）與共同通識（28 學分）明細
+    ====================================================================== -->
+    <section id="section-courses" class="page-section hidden space-y-6">
+      <div class="border-l-4 border-[#003366] pl-3.5 sm:pl-4">
+        <span class="text-xs font-bold tracking-wider text-[#8B2635] uppercase">Core Curriculum &amp; General Education</span>
+        <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 leading-snug">不分系專門課程（45 學分）與共同通識（28 學分）明細</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">完整列出 115 學年度 AID 專門必修、選修科目及共同通識修課規則，供新生對照開課系統查詢</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側 7 欄：不分系專門課程 (45 學分) 必修與選修表 -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-4 sm:px-5 py-3.5 bg-[#0A3D62] text-white flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold">不分系專門課程科目一覽表（AID 開頭，共 45 學分）</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-semibold">必修 33 + 選修 12</span>
+              <!-- 必修課表視圖切換 -->
+              <div class="inline-flex rounded-lg bg-[#05263E] p-0.5 border border-white/15" role="group" aria-label="切換必修課表檢視模式">
+                <button type="button" data-view-target="required" data-mode="card" class="view-toggle-btn px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors">
+                  卡片
+                </button>
+                <button type="button" data-view-target="required" data-mode="table" class="view-toggle-btn px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors">
+                  表格
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-5 flex-1">
+            <!-- 必修課程表 -->
+            <div>
+              <h4 class="text-xs font-bold text-[#003366] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#003366]"></span>
+                <span>（一）系訂必修課程（合計 33 學分）</span>
+              </h4>
+
+              <!-- 手機版預設：年級卡片列表視圖 -->
+              <div id="requiredCardView" class="space-y-2.5">
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#003366] text-white text-xs font-bold">大一上</span>
+                    <span class="text-xs font-black text-[#003366]">小計 9 學分</span>
+                  </div>
+                  <ul class="text-xs text-slate-700 space-y-1 pl-1">
+                    <li>• 人工智慧導論 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                    <li>• 人工智慧跨域應用 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                    <li>• 人工智慧在教育上的應用 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#003366] text-white text-xs font-bold">大一下</span>
+                    <span class="text-xs font-black text-[#003366]">小計 7 學分</span>
+                  </div>
+                  <ul class="text-xs text-slate-700 space-y-1 pl-1">
+                    <li>• 專長學習討論與輔導(一) <span class="font-semibold text-slate-500">(1學分)</span></li>
+                    <li>• 科技輔助自主學習理論與實務 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                    <li>• 生成式人工智慧輔助程式設計 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#0A3D62] text-white text-xs font-bold">大二上</span>
+                    <span class="text-xs font-black text-[#003366]">小計 4 學分</span>
+                  </div>
+                  <ul class="text-xs text-slate-700 space-y-1 pl-1">
+                    <li>• 專長學習討論與輔導(二) <span class="font-semibold text-slate-500">(1學分)</span></li>
+                    <li>• 大數據分析與應用 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#0A3D62] text-white text-xs font-bold">大二下</span>
+                    <span class="text-xs font-black text-[#003366]">小計 4 學分</span>
+                  </div>
+                  <ul class="text-xs text-slate-700 space-y-1 pl-1">
+                    <li>• 專長學習討論與輔導(三) <span class="font-semibold text-slate-500">(1學分)</span></li>
+                    <li>• 研究方法與學習分析 <span class="font-semibold text-slate-500">(3學分)</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-bold">大三上／下</span>
+                    <span class="text-xs font-black text-[#003366]">小計 5 學分</span>
+                  </div>
+                  <ul class="text-xs text-slate-700 space-y-1 pl-1">
+                    <li>• 專長學習討論與輔導(四) <span class="font-semibold text-slate-500">(1學分，三上)</span></li>
+                    <li>• 跨領域科技專題製作(一) <span class="font-semibold text-slate-500">(2學分，三上)</span></li>
+                    <li>• 跨領域科技專題製作(二) <span class="font-semibold text-slate-500">(2學分，三下)</span></li>
+                  </ul>
+                </div>
+
+                <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#8B2635] text-white text-xs font-bold">大四上／下</span>
+                    <span class="text-xs font-black text-[#003366]">小計 4 學分</span>
+                  </div>
+                  <ul class="text-xs text-slate-700 space-y-1 pl-1">
+                    <li>• 總整課程(一) <span class="font-semibold text-slate-500">(2學分，四上)</span></li>
+                    <li>• 總整課程(二) <span class="font-semibold text-slate-500">(2學分，四下)</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 平板／桌面版預設：傳統多欄表格視圖 -->
+              <div id="requiredTableView" class="hidden table-scroll-wrapper border border-slate-200 rounded-lg">
+                <div class="overflow-x-auto" data-scroll-container>
+                  <table class="w-full min-w-[520px] text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                        <th class="py-2.5 px-3 font-bold w-24">開課年級</th>
+                        <th class="py-2.5 px-3 font-bold">必修科目名稱（學分數）</th>
+                        <th class="py-2.5 px-3 font-bold text-center w-20">學分小計</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50/70">大一上</td>
+                        <td class="py-2.5 px-3 text-slate-700">人工智慧導論 (3)、人工智慧跨域應用 (3)、人工智慧在教育上的應用 (3)</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#003366]">9 學分</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50/70">大一下</td>
+                        <td class="py-2.5 px-3 text-slate-700">專長學習討論與輔導(一) (1)、科技輔助自主學習理論與實務 (3)、生成式人工智慧輔助程式設計 (3)</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#003366]">7 學分</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50/70">大二上</td>
+                        <td class="py-2.5 px-3 text-slate-700">專長學習討論與輔導(二) (1)、大數據分析與應用 (3)</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#003366]">4 學分</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50/70">大二下</td>
+                        <td class="py-2.5 px-3 text-slate-700">專長學習討論與輔導(三) (1)、研究方法與學習分析 (3)</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#003366]">4 學分</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50/70">大三上／下</td>
+                        <td class="py-2.5 px-3 text-slate-700">專長學習討論與輔導(四) (1，三上)、跨領域科技專題製作(一) (2，三上)、跨領域科技專題製作(二) (2，三下)</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#003366]">5 學分</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50/70">大四上／下</td>
+                        <td class="py-2.5 px-3 text-slate-700">總整課程(一) (2，四上)、總整課程(二) (2，四下)</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-[#003366]">4 學分</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 選修課程說明 -->
+            <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+              <h4 class="text-xs font-bold text-[#003366] flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#B8860B]"></i>
+                <span>（二）系訂選修課程（至少須修滿 12 學分）</span>
+              </h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                涵蓋人工智慧應用、數位學習、資訊科技、跨領域實作與實習等 AID 專業選修課程（如：機器學習實務、智慧物聯網應用、多媒體互動設計、跨域專題進階實作、校外實習等）。同學可依自身跨領域專長與生涯方向自由搭配修習。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側 5 欄：共同及通識課程 (28 學分) 架構 -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+          <div class="px-4 sm:px-5 py-3.5 bg-[#8B2635] text-white flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-bold">共同及通識課程架構（共 28 學分）</h3>
+            <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-semibold">校定門檻</span>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-4 flex-1 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+              <div class="flex items-center justify-between font-bold text-slate-900 mb-1">
+                <span>1. 共同必修課程</span>
+                <span class="text-[#8B2635]">2 學分</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                全校共同必修基礎課程（如全民國防教育、服務學習／體育等校定規範，依當學年度教務處與學務處公告為準）。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+              <div class="flex items-center justify-between font-bold text-slate-900 mb-1">
+                <span>2. 基礎素養課程</span>
+                <span class="text-[#8B2635]">10 學分</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                涵蓋大學國文／表達溝通、外語能力／應用英文、資訊素養與批判思考等核心基礎能力課程。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50/60">
+              <div class="flex items-center justify-between font-bold text-slate-900 mb-1">
+                <span>3. 通識選修課程</span>
+                <span class="text-[#8B2635]">16 學分</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                須修讀多元通識領域課程，並留意本校通識中心規定之「臺中學」及跨領域博雅課群修習門檻，建議於大一至大三妥善分散修讀。
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950">
+              <div class="font-bold flex items-center gap-1.5 mb-1">
+                <i data-lucide="info" class="w-4 h-4 text-[#B8860B] shrink-0"></i>
+                <span>選課小提醒</span>
+              </div>
+              通識課程採線上抽籤／加退選制度，大一新生開學前請務必留意通識教育中心公告之選課日程與各領域學分上限。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         主線頁面 3：19 個領域專長測驗、深入解析與比較總表
+    ====================================================================== -->
+    <section id="section-specialties" class="page-section hidden space-y-8">
+      <!-- 標題列 -->
+      <div class="border-l-4 border-[#003366] pl-3.5 sm:pl-4 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold tracking-wider text-[#8B2635] uppercase">19 Interdisciplinary Specialty Modules</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 leading-snug">19 個領域專長興趣探索測驗與全專長解析</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">透過多維度職業性向測驗找出最適合你的專長，並檢視全校 19 個領域專長課表明細、未來職涯方向與直接下載官方 PDF</p>
+        </div>
+      </div>
+
+      <!-- 互動式多維度職業性向評估量表小遊戲（10 題二選一行为情境題 + RIASEC 六型光譜計分） -->
+      <div class="bg-white rounded-2xl border-2 border-[#003366]/20 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-[#002244] via-[#003366] to-[#0A3D62] text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+              <i data-lucide="compass" class="w-5 h-5 text-amber-300"></i>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold">領域專長多維度職業性向評估量表（10 題精準配對）</h3>
+              <p class="text-[11px] sm:text-xs text-blue-200">結合 Holland RIASEC 六大職業性向與中教大 19 專長課表特徵向量，從真實行為決策找出你的最佳契合專長</p>
+            </div>
+          </div>
+          <button type="button" id="quizRestartTopBtn" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>重新測驗</span>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <!-- 狀態 A：開始畫面 -->
+          <div id="quizStartView" class="text-center max-w-2xl mx-auto py-4 space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#B8860B]"></i>
+              <span>RIASEC 六大職業性向 × 19 專長課表多維度比對</span>
+            </div>
+            <h4 class="text-lg sm:text-xl font-bold text-slate-900">別再憑感覺選專長！用 10 個日常情境測出你的真實優勢</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              本量表參考心理計量與生涯興趣量表設計，從<strong>問題解決直覺、資訊處理方式、人際互動能量、實作場域偏好</strong>等面向切入，每題僅需在兩個具體行為之間做出直覺選擇，系統將計算你的<strong>六大職業性向光譜</strong>並比對 19 個領域專長課表。
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+              <button type="button" id="startQuizBtn" class="touch-target px-6 py-3 rounded-xl bg-[#003366] hover:bg-[#0A3D62] text-white text-sm font-bold shadow-sm transition-all inline-flex items-center gap-2">
+                <i data-lucide="play" class="w-4 h-4 text-amber-300"></i>
+                <span>開始 10 題性向評估</span>
+              </button>
+              <a href="#allSpecialtiesOverview" class="touch-target px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors inline-flex items-center gap-1.5">
+                <span>直接瀏覽全部 19 個專長與課表</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- 狀態 B：作答畫面（10 題二選一行為情境） -->
+          <div id="quizQuestionView" class="hidden max-w-3xl mx-auto space-y-5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+              <div class="flex items-center gap-2">
+                <span id="quizStepBadge" class="px-2.5 py-1 rounded bg-blue-50 text-[#003366] border border-blue-200">第 1 / 10 題</span>
+                <span id="quizDimensionTag" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">評估維度：問題解決風格</span>
+              </div>
+              <span id="quizProgressPercent" class="text-[#003366]">10%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="quizProgressBar" class="h-full bg-gradient-to-r from-[#003366] to-[#B8860B] transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <div class="pt-1">
+              <h4 id="quizQuestionText" class="text-base sm:text-xl font-bold text-slate-900 leading-snug"></h4>
+              <p class="text-xs text-slate-500 mt-1">請依第一直覺點選更貼近你日常狀態的選項（無好壞對錯之分）：</p>
+            </div>
+
+            <!-- 兩個選項卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button type="button" id="quizOptionA" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-[#003366] hover:bg-blue-50/40 transition-all flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="w-8 h-8 rounded-lg bg-[#003366] text-white font-black text-sm flex items-center justify-center group-hover:scale-105 transition-transform">A</span>
+                  <span class="text-xs font-bold text-[#003366] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                    選擇此項 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <p id="quizOptionAText" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
+              </button>
+
+              <button type="button" id="quizOptionB" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-[#8B2635] hover:bg-rose-50/40 transition-all flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="w-8 h-8 rounded-lg bg-[#8B2635] text-white font-black text-sm flex items-center justify-center group-hover:scale-105 transition-transform">B</span>
+                  <span class="text-xs font-bold text-[#8B2635] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                    選擇此項 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <p id="quizOptionBText" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <button type="button" id="quizPrevBtn" class="text-xs font-bold text-slate-500 hover:text-slate-800 inline-flex items-center gap-1 py-1.5">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>返回上一題修改</span>
+              </button>
+              <span class="text-[11px] text-slate-400">系統將同步累計六大職業性向維度積分</span>
+            </div>
+          </div>
+
+          <!-- 狀態 C：結果畫面（六大性向光譜分析 + 推薦 Top 3 專長） -->
+          <div id="quizResultView" class="hidden space-y-6">
+            <!-- 六大性向維度分佈與主導特質解析 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200">
+              <div class="lg:col-span-5 flex flex-col justify-between space-y-3">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#003366] text-white text-xs font-bold">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>你的主導性向代碼：<span id="quizHollandCode" class="text-amber-300 tracking-wider">I-R-E</span></span>
+                  </span>
+                  <h4 id="quizProfileTitle" class="text-base sm:text-lg font-bold text-slate-900 mt-2"></h4>
+                  <p id="quizProfileDesc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="retakeQuizBtn" class="touch-target px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>重新施測</span>
+                  </button>
+                  <a href="#allSpecialtiesOverview" class="touch-target px-4 py-2 rounded-lg bg-[#B8860B] hover:bg-[#9A7009] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                    <span>檢視全部 19 個專長比較總表</span>
+                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 六大 RIASEC 維度長條分佈圖 -->
+              <div class="lg:col-span-7 bg-white rounded-xl p-4 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700 border-b border-slate-100 pb-2">
+                  <span>Holland 六大職業性向維度分佈光譜</span>
+                  <span class="text-[11px] text-slate-400">依 10 題作答權重即時計算</span>
+                </div>
+                <div id="riasecBarsContainer" class="space-y-2"></div>
+              </div>
+            </div>
+
+            <!-- Top 3 推薦專長卡片 -->
+            <div>
+              <h5 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                <i data-lucide="trophy" class="w-4 h-4 text-[#B8860B]"></i>
+                <span>最適合你的前 3 名領域專長（依多維度向量相似度排序）</span>
+              </h5>
+              <div id="quizTopMatchesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19 個領域專長完整解析、PDF 下載與橫向比較區 -->
+      <div id="allSpecialtiesOverview" class="scroll-mt-24 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="folder-open" class="w-5 h-5 text-[#003366]"></i>
+              <span>全校 19 個領域專長完整解析、開課科目表與原始 PDF 下載</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">點擊各專長「查看開課科目表」可檢視完整必選修明細，點擊「下載 PDF」可直接下載官方課程架構表原檔</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative w-full sm:w-56">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="specialtySearch"
+                type="text"
+                placeholder="搜尋專長名稱、課程或出路..."
+                class="touch-target w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003366] focus:border-[#003366]"
+              />
+            </div>
+
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200 shrink-0 self-start sm:self-auto">
+              <button type="button" id="specCardModeBtn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#003366] shadow-2xs transition-colors flex items-center gap-1">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>詳細分析卡片</span>
+              </button>
+              <button type="button" id="specCompareModeBtn" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1">
+                <i data-lucide="table" class="w-3.5 h-3.5"></i>
+                <span>19 專長橫向比較表</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 學院篩選標籤列 -->
+        <div class="flex overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap gap-2" id="collegeFilterBar">
+          <button type="button" data-college="all" class="college-btn touch-target px-3.5 py-2 rounded-full text-xs font-bold bg-[#003366] text-white shadow-2xs transition-colors whitespace-nowrap shrink-0">
+            全部 19 個領域專長
+          </button>
+          <button type="button" data-college="教育學院" class="college-btn touch-target px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0">
+            教育學院
+          </button>
+          <button type="button" data-college="人文社會學院" class="college-btn touch-target px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0">
+            人文社會學院
+          </button>
+          <button type="button" data-college="理學院" class="college-btn touch-target px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0">
+            理學院
+          </button>
+          <button type="button" data-college="管理學院" class="college-btn touch-target px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0">
+            管理學院
+          </button>
+        </div>
+
+        <!-- 視圖一：19 個領域專長深入解析卡片網格 -->
+        <div id="specialtiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+        <!-- 視圖二：19 個領域專長完整橫向比較總表 -->
+        <div id="specialtiesCompareTableWrapper" class="hidden bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="table-scroll-wrapper">
+            <div class="overflow-x-auto" data-scroll-container>
+              <table class="w-full min-w-[1040px] text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[#003366] text-white border-b border-slate-200">
+                    <th class="py-3 px-3.5 font-bold w-14 text-center">編號</th>
+                    <th class="py-3 px-3.5 font-bold w-48">領域專長與學分</th>
+                    <th class="py-3 px-3.5 font-bold w-28">所屬學院</th>
+                    <th class="py-3 px-3.5 font-bold w-64">核心課程在學什麼</th>
+                    <th class="py-3 px-3.5 font-bold w-56">培養方向與專業職能</th>
+                    <th class="py-3 px-3.5 font-bold w-64">未來志向與相關職業</th>
+                    <th class="py-3 px-3.5 font-bold w-44 text-center">課表明細與 PDF</th>
+                  </tr>
+                </thead>
+                <tbody id="specialtiesCompareBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 查無結果提示 -->
+        <div id="emptySpecialties" class="hidden text-center py-10 bg-white rounded-xl border border-dashed border-slate-300 text-slate-500 text-sm">
+          找不到符合條件的領域專長，請嘗試其他關鍵字或切換學院篩選。
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         主線頁面 4：校務與開課查詢捷徑
+    ====================================================================== -->
+    <section id="section-systems" class="page-section hidden space-y-5">
+      <div class="border-l-4 border-[#003366] pl-3.5 sm:pl-4">
+        <span class="text-xs font-bold tracking-wider text-[#8B2635] uppercase">Quick Links &amp; Systems</span>
+        <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 leading-snug">校務與開課查詢捷徑</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">彙整國立臺中教育大學選課、教務、不分系學程官網與校園入口常用系統連結</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="https://ecourse.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-slate-200 p-5 shadow-2xs hover:border-[#003366] hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-[#003366] flex items-center justify-center mb-3 group-hover:bg-[#003366] group-hover:text-white transition-colors">
+              <i data-lucide="calendar-search" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-[#003366]">全校開課資訊查詢系統</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">查詢各學制、系所科目代碼、授課教師、上課時間與教室位置。</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[#003366] mt-4 pt-1">
+            前往查詢 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </a>
+
+        <a href="https://bpis.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-slate-200 p-5 shadow-2xs hover:border-[#003366] hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-amber-50 text-[#B8860B] flex items-center justify-center mb-3 group-hover:bg-[#B8860B] group-hover:text-white transition-colors">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-[#003366]">全校不分系學程官網</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">掌握最新系所公告、專長申請表單下載、獎助學金與活動訊息。</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[#003366] mt-4 pt-1">
+            前往官網 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </a>
+
+        <a href="https://aca.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-slate-200 p-5 shadow-2xs hover:border-[#003366] hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-rose-50 text-[#8B2635] flex items-center justify-center mb-3 group-hover:bg-[#8B2635] group-hover:text-white transition-colors">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-[#003366]">國立臺中教育大學教務處</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">查詢行事曆、選課日程、學分抵免、英語檢定門檻認列與學籍規範。</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[#003366] mt-4 pt-1">
+            前往教務處 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </a>
+
+        <a href="https://www.ntcu.edu.tw/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-slate-200 p-5 shadow-2xs hover:border-[#003366] hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-3 group-hover:bg-slate-800 group-hover:text-white transition-colors">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base group-hover:text-[#003366]">中教大校務入口網</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">連結校園單一簽入、學生資訊系統、圖書館資源與各行政處室服務。</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[#003366] mt-4 pt-1">
+            前往校首頁 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 (Footer) -->
+  <footer class="bg-[#002244] text-slate-300 border-t border-[#004080] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+      <div class="space-y-1">
+        <div class="font-bold text-white text-sm">國立臺中教育大學 全校不分系學士學位學程｜115學年度新生修業導航</div>
+        <p class="text-slate-400">
+          地址：40306 臺中市西區民生路 140 號　｜　實際修業與選課規定悉依國立臺中教育大學教務處及學程最新公告為準。
+        </p>
+      </div>
+      <div class="text-slate-400">
+        © 2026 NTCU BPIS Navigation
+      </div>
+    </div>
+  </footer>
+
+  <!-- 領域專長完整開課科目表彈窗 (Modal) -->
+  <div id="courseDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#003366] text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modalCollegeBadge" class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold"></span>
+            <span id="modalCreditSummary" class="text-xs text-blue-200 font-semibold"></span>
+          </div>
+          <h3 id="modalSpecialtyTitle" class="text-base sm:text-xl font-bold mt-1"></h3>
+        </div>
+        <button type="button" id="closeCourseModalBtn" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modalBodyContent" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm"></div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-500">點擊「直接下載原始課表 PDF」將下載官方課程架構表 PDF 原檔</span>
+        <div class="flex items-center gap-2">
+          <a id="modalDownloadPdfBtn" href="#" download class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#003366] hover:bg-[#0A3D62] text-white text-xs font-bold transition-colors">
+            <i data-lucide="download" class="w-4 h-4 text-amber-300"></i>
+            <span>直接下載原始課表 PDF</span>
+          </a>
+          <button type="button" id="closeCourseModalFooterBtn" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition-colors">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 互動腳本 -->
+  <script>
+    // =========================================================================
+    // 0. GitHub Pages 靜態 PDF 路徑對應（對應倉庫中的 pdfs/ 資料夾）
+    // =========================================================================
+    function getOfficialPdfHref(item) {
+      return `pdfs/${encodeURIComponent(item.pdfFileName)}`;
+    }
+
+    // =========================================================================
+    // 1. 行動版漢堡選單與四大獨立頁面切換控制器
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenuDrawer = document.getElementById("mobileMenuDrawer");
+    const mobileMenuIcon = document.getElementById("mobileMenuIcon");
+    const pageSections = document.querySelectorAll(".page-section");
+    const desktopNavButtons = document.querySelectorAll("#desktopNav .nav-link");
+    const mobileNavButtons = document.querySelectorAll("#mobileMenuDrawer .mobile-nav-link");
+
+    function setMobileMenuOpen(isOpen) {
+      if (!mobileMenuDrawer || !mobileMenuBtn || !mobileMenuIcon) return;
+      mobileMenuDrawer.classList.toggle("hidden", !isOpen);
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      mobileMenuIcon.setAttribute("data-lucide", isOpen ? "x" : "menu");
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isCurrentlyHidden = mobileMenuDrawer.classList.contains("hidden");
+        setMobileMenuOpen(isCurrentlyHidden);
+      });
+    }
+
+    function switchActiveTab(targetId) {
+      pageSections.forEach((sec) => {
+        if (sec.id === targetId) {
+          sec.classList.remove("hidden");
+        } else {
+          sec.classList.add("hidden");
+        }
+      });
+
+      desktopNavButtons.forEach((btn) => {
+        const isActive = btn.dataset.tabTarget === targetId;
+        btn.className = isActive
+          ? "nav-link touch-target px-3 py-3 text-white bg-white/15 border-b-2 border-amber-400 transition-colors flex items-center justify-center gap-2 cursor-pointer font-bold"
+          : "nav-link touch-target px-3 py-3 text-blue-100 hover:text-white hover:bg-white/10 border-b-2 border-transparent transition-colors flex items-center justify-center gap-2 cursor-pointer";
+      });
+
+      mobileNavButtons.forEach((btn) => {
+        const isActive = btn.dataset.tabTarget === targetId;
+        btn.className = isActive
+          ? "mobile-nav-link touch-target w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-bold text-white bg-white/15 text-left"
+          : "mobile-nav-link touch-target w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 text-left";
+      });
+
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateTableScrollShadows();
+    }
+
+    desktopNavButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchActiveTab(btn.dataset.tabTarget));
+    });
+
+    mobileNavButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchActiveTab(btn.dataset.tabTarget));
+    });
+
+    // =========================================================================
+    // 2. 響應式「卡片 / 表格」雙視圖自動切換與手動切換控制
+    // =========================================================================
+    const viewGroups = {
+      credits: {
+        cardEl: document.getElementById("creditsCardView"),
+        tableEl: document.getElementById("creditsTableView"),
+        userOverridden: false
+      },
+      required: {
+        cardEl: document.getElementById("requiredCardView"),
+        tableEl: document.getElementById("requiredTableView"),
+        userOverridden: false
+      }
+    };
+
+    function applyViewMode(groupName, mode, isManual = false) {
+      const group = viewGroups[groupName];
+      if (!group || !group.cardEl || !group.tableEl) return;
+      if (isManual) group.userOverridden = true;
+
+      const isCard = mode === "card";
+      group.cardEl.classList.toggle("hidden", !isCard);
+      group.tableEl.classList.toggle("hidden", isCard);
+
+      document.querySelectorAll(`.view-toggle-btn[data-view-target="${groupName}"]`).forEach((btn) => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? "view-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-400 text-[#002244] transition-colors"
+          : "view-toggle-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-blue-100 hover:text-white transition-colors";
+      });
+
+      updateTableScrollShadows();
+    }
+
+    function syncDefaultViewModesByViewport() {
+      const defaultMode = window.innerWidth < 768 ? "card" : "table";
+      Object.keys(viewGroups).forEach((groupName) => {
+        if (!viewGroups[groupName].userOverridden) {
+          applyViewMode(groupName, defaultMode, false);
+        }
+      });
+    }
+
+    document.querySelectorAll(".view-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyViewMode(btn.dataset.viewTarget, btn.dataset.mode, true);
+      });
+    });
+
+    function updateTableScrollShadows() {
+      document.querySelectorAll(".table-scroll-wrapper").forEach((wrapper) => {
+        const scroller = wrapper.querySelector("[data-scroll-container]");
+        if (!scroller) return;
+        const hasOverflow = scroller.scrollWidth > scroller.clientWidth + 4;
+        const atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+        wrapper.classList.toggle("has-overflow", hasOverflow && !atEnd);
+      });
+    }
+
+    document.querySelectorAll("[data-scroll-container]").forEach((scroller) => {
+      scroller.addEventListener("scroll", updateTableScrollShadows, { passive: true });
+    });
+
+    // =========================================================================
+    // 3. 19 個領域專長官方課表資料庫（含 10 份官方 PDF 原始明細 + RIASEC 權重向量）
+    //    vec: [R 實作型, I 研究型, A 藝術型, S 社會型, E 企業型, C 事務型]
+    // =========================================================================
+    const specialtiesData = [
+      {
+        id: 1,
+        name: "教育行政專長",
+        dept: "教育學系",
+        college: "教育學院",
+        creditInfo: "總學分 35 學分（必修 19 + 選修 16）",
+        pdfFileName: "01.教育學系-教育行政專長課程.pdf",
+        vec: [1, 4, 1, 6, 8, 9],
+        whatItDoes: "修習教育概論、教育心理學、教育行政、教育史、教育社會學、教育哲學與比較教育（必修 19 學分），並選修管理學、行政法、文書處理、領導理論、教育政策與教育評鑑（16 學分）。",
+        direction: "培養具備政策分析、組織領導、法規與資源協調能力的教育行政與學校經營管理專業人才。",
+        futureCareer: "教育機構主管及行政人員、教學資源協調與支援工作者、高普考教育行政公職（若欲取得國小教師證需另通過師培甄選）。",
+        teacherNote: "隨班附讀於教育系大學部課程。不分系修習本專長屬專業發展選修，不等同具備國小師資生資格。",
+        requiredCourses: [
+          "AEL00200 教育概論 (3學分／一上)",
+          "AEL00210 教育心理學 (3學分／一上)",
+          "AEL00070 教育行政 (2學分／一下)",
+          "AEL00250 教育史 (3學分／一下)",
+          "AEL00230 教育社會學 (3學分／二上)",
+          "AEL00220 教育哲學 (3學分／二下)",
+          "AEL00310 比較教育 (2學分／四上)"
+        ],
+        electiveCourses: [
+          "AEL41540 人際關係與溝通 (2)",
+          "AEL41610 管理學 (2)",
+          "AEL41560 行政法 (2)",
+          "AEL41600 文書處理與製作 (2)",
+          "AEL41570 領導理論與實務 (2)",
+          "AEL41580 行銷管理 (2)",
+          "AEL21570 數位學習 (2)",
+          "AEL10090 教育政策分析 (2)",
+          "AEL11410 教育行政議題分析 (2)",
+          "AEL41620 公共關係 (2)",
+          "AEL11330 教育評鑑 (2)",
+          "AEL41670 教育人力資源管理 (2)",
+          "AEL11370 教育視導 (2)",
+          "AEL41060 多元文化教育 (2)",
+          "AEL41530 課程評鑑 (2)",
+          "AEL60380 國際教育 (2)"
+        ]
+      },
+      {
+        id: 2,
+        name: "特殊教育專長",
+        dept: "特殊教育學系",
+        college: "教育學院",
+        creditInfo: "總學分 36 學分（必修 18 + 選修 18）",
+        pdfFileName: "02.特殊教育學系-特殊教育專長課程.pdf",
+        vec: [2, 6, 1, 9, 2, 6],
+        whatItDoes: "修習特殊教育導論、特教學生評量、資源教室經營、個別化教育計畫（IEP）、特教課程調整與資賦優異教育（必修 18 學分），並選修自閉症、學習障礙、情緒行為障礙、輔助科技與認知心理學（18 學分）。",
+        direction: "培養具備身心障礙與資賦優異學生評量、個別化支持計畫設計及輔具應用知能的特殊教育專業人才。",
+        futureCareer: "教育或社會行政公職人員、特殊教育研究人員，或報考特教、溝通障礙、復健諮商、諮商心理研究所（取得教師證需另考師培學程）。",
+        teacherNote: "隨班附讀於特殊教育學系大學部課程。不等同具備特殊教育師資生資格，欲取得教師證須通過本校師培甄選。",
+        requiredCourses: [
+          "ASP00010 特殊教育導論 (3學分／一上)",
+          "ASP03000 資賦優異教育概論 (3學分／一上)",
+          "ASP00070 特殊教育學生評量 (3學分／二上)",
+          "ASP02050 特殊教育課程調整與教學設計 (2學分／二上)",
+          "ASP03040 資優教育課程調整與教學設計 (2學分／二上)",
+          "ASP17680 個別化教育計畫的理念與實施 (3學分／二下)",
+          "ASP00140 資源教室方案與經營 (2學分／三下)"
+        ],
+        electiveCourses: [
+          "ASP11110 視覺障礙教育 (2)",
+          "ASP17260 智能障礙 (2)",
+          "ASP14080 自閉症 (2)",
+          "ASP09530 人體生理學 (2)",
+          "ASP20050 認知心理學 (2)",
+          "ASP21010 多元智能理論與應用 (2)",
+          "ASP17910 情緒行為障礙 (3)",
+          "ASP18080 社會技巧訓練 (2)",
+          "ASP17380 嚴重問題行為處理 (2)",
+          "ASP18200 輔助科技應用 (2)",
+          "ASP17280 適應體育 (2)",
+          "ASP13090 重度與多重障礙教育 (2)",
+          "ASP17880 學習障礙 (3)",
+          "ASP18330 正向行為支持 (2)",
+          "ASP21350 資優學生心理輔導 (2)",
+          "ASP21270 語文資優教育 (2)",
+          "ASP21050 資優學生親職教育 (2)"
+        ]
+      },
+      {
+        id: 3,
+        name: "兒童照護專長",
+        dept: "幼兒教育學系",
+        college: "教育學院",
+        creditInfo: "總學分 35 學分（必修 8 + 選修 27）",
+        pdfFileName: "03.幼兒教育學系-兒童照護專長課程.pdf",
+        vec: [4, 3, 6, 10, 3, 5],
+        whatItDoes: "修習幼兒教保概論、幼兒發展、幼兒健康與安全（核心必修 8 學分），並從兒童保護與家庭會談、早期療育、蒙特梭利教學、嬰幼兒急救照護、幼兒藝術與音樂律動等豐富課程中選修 27 學分。",
+        direction: "培養具備學前兒童身心發展評估、保育安全照護、親子溝通與創意才藝引導能力的兒童服務專才。",
+        futureCareer: "托育機構與兒童照護員、兒童才藝與美感教師、親子館／早療與兒福機構專員（欲任幼兒園教師需另考幼教師培學程）。",
+        teacherNote: "隨班附讀於幼兒教育學系大學部課程。不等同具備幼兒園師資類科師資生資格。",
+        requiredCourses: [
+          "AEC25050 幼兒教保概論 (2學分／一上)",
+          "AEC25060 幼兒發展 (3學分／一上)",
+          "AEC25080 幼兒健康與安全 (3學分／二下)"
+        ],
+        electiveCourses: [
+          "AEC33320 兒童保護與家庭會談技巧 (2)",
+          "AEC32820 兒童戲劇 (2)",
+          "AEC32810 兒童福利 (2)",
+          "AEC33110 多元智能與創造力教學 (2)",
+          "AEC33340 早期療育 (3)",
+          "AEC32580 兒童博物館教育 (2)",
+          "AEC32880 嬰幼兒急救與照護 (2)",
+          "AEC33170 自閉症與教學介入技巧 (2)",
+          "AEC32890 幼兒藝術教育 (2)",
+          "AEC33390 蒙特梭利教學 (2)",
+          "AEC33250 幼兒生命教育 (2)",
+          "AEC33100 幼兒情緒領域教學 (2)",
+          "AEC32350 幼兒體能與遊戲 (2)",
+          "AEC30090 幼兒行為輔導 (2)",
+          "AEC33420 托育人員專業知能 (2)",
+          "AEC32600 幼兒音樂與律動 (3)",
+          "AEC21030 婚姻與家庭 (2)",
+          "AEC32320 幼兒餐點與營養 (2)"
+        ]
+      },
+      {
+        id: 4,
+        name: "運動產業專長",
+        dept: "體育學系",
+        college: "教育學院",
+        creditInfo: "總學分 36 學分（核心 26 + 基礎 10，共 24 門）",
+        pdfFileName: "04.體育學系-運動產業專長課程.pdf",
+        vec: [9, 5, 3, 7, 6, 4],
+        whatItDoes: "結合運動科學學科（體育學原理、運動社會學、運動生理學、運動生物力學、運動心理學、體育行政管理 18 學分）與多元運動術科（體操、舞蹈、游泳、國術、田徑、籃球、高爾夫、養生運動等 18 學分）。",
+        direction: "培養兼備運動科學理論、多項運動技能指導與體育行政管理實務的運動教練與健康產業人才。",
+        futureCareer: "運動指導人才（適應體育／幼兒體能）、健身運動教練、體育行政管理人才、運動場館營運與體育學術研究人才。",
+        teacherNote: "課程涵蓋學科 18 學分與術科 18 學分，強調體能訓練、運動安全指導與健康促進實務。",
+        requiredCourses: [
+          "APE10110 體育學原理 (3學分／一上)",
+          "APE10260 運動社會學 (3學分／一下)",
+          "APE10220 運動生理學 (3學分／二上)",
+          "APE10230 運動生物力學 (3學分／二下)",
+          "APE10240 運動心理學 (3學分／三下)",
+          "APE10250 體育行政管理 (3學分／四上)",
+          "核心術科 8 學分：體操(一)(二)、舞蹈(一)(二)、游泳(一)(二)、國術(一)(二) 各 1 學分"
+        ],
+        electiveCourses: [
+          "APE20390/20400 田徑(一)(二) (各1)",
+          "APE20410/20420 流行舞蹈(一)(二) (各1)",
+          "APE90140 足球(一) (1)",
+          "APE90110 籃球(一) (1)",
+          "APE20430/20440 高爾夫(一)(二) (各1)",
+          "APE20350 養生運動 (1)",
+          "APE90150 棒壘球(一) (1)"
+        ]
+      },
+      {
+        id: 5,
+        name: "半導體專長",
+        dept: "理學院跨系合開",
+        college: "理學院",
+        creditInfo: "總學分 35 學分（修滿大四可報名業界實作並獲結訓證書）",
+        pdfFileName: "05.理學院-半導體專長課程.pdf",
+        vec: [8, 10, 1, 1, 3, 7],
+        whatItDoes: "修習線性代數、半導體製程概論、固態物理導論，並整合物理化學、有機化學、無機化學、分析化學（含實驗）與儀器分析等跨理學院核心實驗與材料分析課程。",
+        direction: "建立半導體製程物理、材料化學與精密儀器檢測分析的跨學科高科技工程基礎。",
+        futureCareer: "半導體與電子製造業製程／設備／研發工程師、品質管理專員、良率與數據分析師（大四修畢業界 2 門實作課可獲合作企業結訓證書）。",
+        teacherNote: "修滿本專長 35 學分後，大四起可報名業界提供之「半導體設備元件基礎」、「半導體機台基礎」2 門實作課並取得合作企業結訓證書。",
+        requiredCourses: [
+          "AMA00330 線性代數(一) (3學分／數學系) 或 ACS00060 線性代數 (3學分／資工系) 2選1"
+        ],
+        electiveCourses: [
+          "ZCS00230 半導體製程概論 (3學分／理學院)",
+          "ASC74390 固態物理導論 (3學分／科教系)",
+          "ASC75020/75030/75040 物理化學(一)(二)(三) (3/3/2)",
+          "ASC10211/10212 有機化學 (6學分)",
+          "ASC10221/10222 分析化學(含實驗) (6學分)",
+          "ASC75071/75072 儀器分析 (6學分)",
+          "ASC75061/75062 無機化學 (6學分)"
+        ]
+      },
+      {
+        id: 6,
+        name: "智慧製造專長",
+        dept: "理學院跨系合開",
+        college: "理學院",
+        creditInfo: "總學分 36 學分（必修 9 + 必選修 15 + 專業選修 12）",
+        pdfFileName: "06.理學院-智慧製造專長課程.pdf",
+        vec: [9, 9, 2, 1, 4, 7],
+        whatItDoes: "以智慧製造概論、半導體製程概論、人工智慧為核心必修（9 學分），搭配資料庫、資料結構、線性代數、程式設計、演算法等必選修（15 學分），以及雲端運算、軟體工程、機器學習、嵌入式系統等專業選修（12 學分）。",
+        direction: "結合工業物聯網、AI 數據分析、自動化軟體開發與半導體製程的跨領域智慧工廠工程技術。",
+        futureCareer: "高科技製造業自動化工程師、製造系統整合師、物聯網工程師、資料分析師與數位轉型顧問（大四同樣可銜接業界半導體設備實作證書）。",
+        teacherNote: "修滿 36 學分後大四可報名「半導體設備元件基礎」、「半導體機台基礎」實作課程並取得合作業界結訓證書。",
+        requiredCourses: [
+          "ZCS00250 智慧製造概論 (3學分／三下／理學院)",
+          "ZCS00230 半導體製程概論 (3學分／四上／理學院)",
+          "ACS20150 人工智慧 或 ADT11010 人工智慧應用 (3學分／2選1)"
+        ],
+        electiveCourses: [
+          "必選修 15 學分（五領域各擇一）：資料庫系統／資料庫管理、資料結構、線性代數、程式設計／進階／物件導向／網頁程式設計、演算法",
+          "專業選修 12 學分（七領域選四）：計算機組織／結構、雲端運算／雲端程式設計、軟體工程、機器學習／深度學習、嵌入式微處理機概論、系統分析與設計、電子電路學"
+        ]
+      },
+      {
+        id: 7,
+        name: "數學教育專長",
+        dept: "數學教育學系",
+        college: "理學院",
+        creditInfo: "總學分 36 學分（必修 24 + 選修 12）",
+        pdfFileName: "07.數學教育學系-數學教育專長課程.pdf",
+        vec: [2, 9, 2, 6, 3, 8],
+        whatItDoes: "修習微積分(一)(二)、線性代數(一)(二)、兒童數學概念發展、數學教育研究法、數學課程設計與數學素養探究教學（必修 24 學分），並選修機率論、統計學、幾何學、數學資優教育與科技在數學教學應用（12 學分）。",
+        direction: "培養兼具嚴謹高等數學邏輯推理、數據統計分析與素養導向數學教材教法設計的專業人才。",
+        futureCareer: "中小學教職（需另修師培）、補教與文教教材研發、資訊科技與統計數據分析產業、教育行政與統計公職。",
+        teacherNote: "強調運用數學學習科技與評量工具，培養邏輯推理與問題解決方案設計能力。",
+        requiredCourses: [
+          "ZCS00010 微積分(一) (3學分／一上)",
+          "AMA00330 線性代數(一) (3學分／一上)",
+          "ZCS00020 微積分(二) (3學分／一下)",
+          "AMA00340 線性代數(二) (3學分／一下)",
+          "AMA30040 兒童數學概念發展 (3學分／二上)",
+          "AMA30090 數學教育研究法 (3學分／三上)",
+          "AMA60030 數學課程設計 (3學分／三下)",
+          "AMA00390 數學素養探究與教學 (3學分／三下)"
+        ],
+        electiveCourses: [
+          "AMA30160 數學解題與思維 (3)",
+          "AMA00060 數學史 (3)",
+          "AMA50280 機率論 (3)",
+          "AMA00350 統計學(一) (3)",
+          "AMA00030 幾何學 (3)",
+          "AMA00230 數學課程通論 (3)",
+          "AMA60250 數學資優教育模式 (3)",
+          "AMA60010 科技在數學教學上之應用 (3)",
+          "AMA00400 數學教學與評量 (3)"
+        ]
+      },
+      {
+        id: 8,
+        name: "科學應用專長",
+        dept: "科學教育與應用學系",
+        college: "理學院",
+        creditInfo: "總學分 35 學分（自然科學基礎與實驗課程任選修滿 35 學分）",
+        pdfFileName: "08.科學教育與應用學系-科學應用專長課程.pdf",
+        vec: [8, 9, 4, 5, 3, 5],
+        whatItDoes: "涵蓋微積分，以及物理、化學、生物、地球科學四大領域理論與實驗課程，並結合科學教育概論、科學歷史與哲學、科學閱讀與寫作及科技發展與現代社會。",
+        direction: "培養跨領域自然科學實驗操作、環境永續技術管理、科學普及寫作與科學教具研發能力。",
+        futureCareer: "可報考甲／乙級廢棄物、廢水、毒化物、空污等環保專責證照；從事科技業研發、科普編輯翻譯、科學博物館展場解說或科學教具開發。",
+        teacherNote: "總學分達 35 學分即可；具備報考多項環境保護專業技術人員證照及理⼯／科教／環教研究所之完整基礎。",
+        requiredCourses: [
+          "微積分 (6)、普通物理學(一)(二)及實驗 (6)",
+          "普通化學(一)(二)及實驗 (6)、普通生物(一)(二)及實驗 (6)",
+          "地球科學及實驗 (5)、科學教育概論 (3)",
+          "科學歷史與哲學 (3)、科學閱讀與寫作 (3)、科技發展與現代社會 (3)（以上任選修滿 35 學分）"
+        ],
+        electiveCourses: [
+          "可銜接環境教育與管理、理工及科學教育相關研究所進修，或報考甲／乙級環境保護專責人員證照"
+        ]
+      },
+      {
+        id: 9,
+        name: "資訊工程專長",
+        dept: "資訊工程學系",
+        college: "理學院",
+        creditInfo: "總學分至少 36 學分（課程架構共 45 學分）",
+        pdfFileName: "09.資訊工程學系-資訊工程專長課程.pdf",
+        vec: [7, 10, 2, 1, 3, 8],
+        whatItDoes: "修習離散數學、數位邏輯設計、進階程式設計、計算機網路、資料結構、系統程式、演算法、軟體工程、作業系統與計算機組織，並選修 LINUX 系統管理、物件導向、巨量資料分析與密碼學導論。",
+        direction: "紮實訓練軟體系統架構、演算法設計、作業系統核心與網路資訊安全技術的硬實力工程師。",
+        futureCareer: "軟體工程師、系統分析師、資料庫／網路管理工程師、APP 資安檢測工程師、巨量資料倉儲工程師、資訊專案經理。",
+        teacherNote: "與不分系 AID 課程相輔相成，能大幅強化底層系統開發、演算法與資安防護技術深度。",
+        requiredCourses: [
+          "ACS00120 離散數學 (3學分／一下)",
+          "ACS00130 數位邏輯設計 (3學分／一下)",
+          "ACS00270 進階程式設計 (3學分／一下)",
+          "ACS00180 計算機網路 (3學分／一下)",
+          "ACS00110 資料結構 (3學分／二上)",
+          "ACS00150 系統程式 (3學分／二上)",
+          "ACS00170 演算法 (3學分／二下)",
+          "ACS00200 軟體工程 (3學分／二下)",
+          "ACS00190 作業系統 (3學分／三上)",
+          "ACS00210 計算機組織 (3學分／三上)"
+        ],
+        electiveCourses: [
+          "ACS20870 LINUX 應用實務 (3)",
+          "ACS20030 物件導向程式設計 (3)",
+          "ACS20880 LINUX 系統管理 (3)",
+          "ACS20820 巨量資料分析 (3)",
+          "ACS20630 密碼學導論 (3)"
+        ]
+      },
+      {
+        id: 10,
+        name: "數位內容科技專長",
+        dept: "數位內容科技學系",
+        college: "理學院",
+        creditInfo: "總學分至少 36 學分（課程架構共 45 學分）",
+        pdfFileName: "10.數位內容科技學系-數位內容科技專長課程.pdf",
+        vec: [6, 6, 9, 3, 5, 4],
+        whatItDoes: "修習基本設計、設計方法、認知心理學、資料結構、創意產業設計與設計整合（必修），並選修電腦繪圖、網頁程式設計、電腦動畫、互動媒體設計、行動 APP 設計、作品集提案與物聯網應用。",
+        direction: "結合美學視覺設計、使用者認知心理與互動程式開發，打造兼具創意與科技感的數位體驗產品。",
+        futureCareer: "VR/AR 設計應用師、互動產品與 UI/UX 設計師、遊戲設計開發師、網頁與多媒體設計師、數位教案設計師。",
+        teacherNote: "橫跨藝術美學與資訊技術，特別適合想將 AI 技術結合視覺互動、遊戲或數位教材設計的同學。",
+        requiredCourses: [
+          "ADT00500 基本設計 (3學分／一上)",
+          "ADT00510 設計方法 (3學分／一下)",
+          "ADT00460 認知心理學 (3學分／一下)",
+          "ADT00120 資料結構 (3學分／二上)",
+          "ADT00530 創意產業設計 (3學分／二下)",
+          "ADT00540 設計整合 (3學分／三下)"
+        ],
+        electiveCourses: [
+          "ADT11020 電腦繪圖I (3)",
+          "ADT10440 網頁程式設計 (3)",
+          "ADT11080 電腦動畫 (3)",
+          "ADT10900 互動媒體設計 (3)",
+          "ADT11250 作品集與設計提案 (3)",
+          "ADT11010 人工智慧應用 (3)",
+          "ADT11130 行動APP設計 (3)",
+          "ADT10220 作業系統 (3)",
+          "ADT11240 物聯網系統設計應用 (3)",
+          "ADT11170 社群網路應用 (3)"
+        ]
+      },
+      {
+        id: 11,
+        name: "諮商與應用心理專長",
+        dept: "諮商與應用心理學系",
+        college: "教育學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "11.諮商與應用心理學系-諮商與應用心理專長課程.pdf",
+        vec: [1, 7, 3, 10, 3, 4],
+        whatItDoes: "修習普通心理學、發展心理學、人格心理學、變態心理學、心理測驗、諮商理論與技術、團體輔導與助人技巧等核心心理與輔導課程。",
+        direction: "培養人類心理歷程理解、情緒覺察、同理傾聽與團體溝通引導的助人與組織心理應用能力。",
+        futureCareer: "報考諮商／臨床心理研究所（成為心理師）、企業員工協助方案（EAP）與人資專員、社福與青少年輔導機構。",
+        teacherNote: "若欲考取國家「諮商心理師」執照，須依規定取得諮商心理相關研究所碩士學位並完成實習。",
+        requiredCourses: [
+          "普通心理學、發展心理學、人格心理學、變態心理學、諮商理論與技術（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "心理測驗與評量、團體動力與輔導、生涯規劃與輔導、正向心理學、組織與工商心理學等"
+        ]
+      },
+      {
+        id: 12,
+        name: "語文教育專長",
+        dept: "語文教育學系",
+        college: "人文社會學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "12.語文教育學系-語文教育專長課程.pdf",
+        vec: [1, 5, 8, 7, 4, 5],
+        whatItDoes: "修習文學概論、語言學概論、古典與現代文學選讀、閱讀理解策略、寫作教學與華語文應用等語文專業課程。",
+        direction: "培養深度閱讀素養、精準文字敘事表達、文本分析與華語文／閱讀推廣教學設計能力。",
+        futureCareer: "出版與數位內容編輯、品牌文案與媒體企劃、華語文教學人員、文教機構與閱讀推廣講師。",
+        teacherNote: "可結合不分系生成式 AI 課程，發展 AI 輔助寫作、數位人文與華語智慧教學應用。",
+        requiredCourses: [
+          "文學概論、語言學概論、中國文學史、現代文學、閱讀與寫作理論（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "兒童文學、華語文教學導論、應用文與創意寫作、數位文本分析、口語表達與溝通等"
+        ]
+      },
+      {
+        id: 13,
+        name: "英語專長",
+        dept: "英語學系",
+        college: "人文社會學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "13.英語學系-英語專長課程.pdf",
+        vec: [1, 4, 6, 7, 7, 5],
+        whatItDoes: "修習進階英語聽說讀寫譯、英語語言學概論、英美文學導讀、跨文化溝通與英語教學實務等全英語授課核心課程。",
+        direction: "強化高階商務與學術英語溝通、跨文化談判協調及雙語教育內容轉譯能力。",
+        futureCareer: "外商與跨國企業專案管理、國際貿易與海外業務、雙語教育機構講師、專業翻譯與國際媒體編輯。",
+        teacherNote: "全英語沉浸式學習環境，有助於大幅提升多益／托福／雅思成績與國際職場競爭力。",
+        requiredCourses: [
+          "英語口語訓練、英語寫作、英語語言學概論、西洋文學概論、翻譯理論與實務（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "商務英語溝通、跨文化溝通、雙語教學理論與實務、新聞英語、英語簡報與談判技巧等"
+        ]
+      },
+      {
+        id: 14,
+        name: "臺灣語文專長",
+        dept: "臺灣語文學系",
+        college: "人文社會學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "14.臺灣語文學系-臺灣語文專長課程.pdf",
+        vec: [2, 5, 8, 8, 4, 4],
+        whatItDoes: "修習臺灣語言學概論、臺語／客語／原住民族語音韻與書寫系統、臺灣文學史、本土文化資產與田野調查方法。",
+        direction: "培養本土語言專業能力、臺灣歷史文化詮釋及地方文化創意內容策展人才。",
+        futureCareer: "本土語言推廣與認證講師、文化館舍與博物館研究企劃、本土影視媒體編劇與文化保存工作者。",
+        teacherNote: "隨國家語言發展法推動，具備本土語言教學與文化轉譯能力之人才在公私部門需求持續成長。",
+        requiredCourses: [
+          "臺灣語言學概論、臺灣文學史、臺灣文化概論、本土語言書寫與應用（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "臺灣民俗與無形文化資產、口述歷史與田野調查、臺語文媒體製作、臺灣戲劇與歌謠等"
+        ]
+      },
+      {
+        id: 15,
+        name: "區域與社會發展專長",
+        dept: "區域與社會發展學系",
+        college: "人文社會學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "15.區域與社會發展學系-區域與社會發展專長課程.pdf",
+        vec: [3, 7, 3, 8, 6, 6],
+        whatItDoes: "修習社會學、人文地理學、臺灣歷史與區域發展、地理資訊系統（GIS）、社會研究法與地方創生實務。",
+        direction: "培養從空間地理、社會結構與歷史脈絡分析區域議題、規劃社區營造與地方創生方案的實務人才。",
+        futureCareer: "地方創生與社區營造專案經理、GIS 空間數據分析師、非營利組織（NPO）倡議者、一般行政／文化行政公職。",
+        teacherNote: "結合 GIS 空間資訊與社會調查方法，能與不分系大數據分析課程高度互補。",
+        requiredCourses: [
+          "社會學概論、人文地理學、臺灣歷史與文化、社會科學研究法、區域發展導論（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "地理資訊系統（GIS）應用、地方創生與社區營造、都市與區域規劃、環境與社會變遷、文化資產保存等"
+        ]
+      },
+      {
+        id: 16,
+        name: "美術專長",
+        dept: "美術學系",
+        college: "人文社會學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "16.美術學系-美術專長課程.pdf",
+        vec: [7, 2, 10, 3, 4, 2],
+        whatItDoes: "修習素描、色彩學、水墨／油畫／立體造型創作、中西美術史、當代藝術思潮與展覽策劃實務。",
+        direction: "培養扎實視覺造型美學、平面與立體媒材創作及藝術策展評論能力。",
+        futureCareer: "視覺藝術創作者、美術館／畫廊策展與藝術行政人員、商業視覺與品牌插畫設計師、美感教育講師。",
+        teacherNote: "強調工作室實作與個人作品集累積，適合對繪畫創作與視覺美學有高度熱忱的學生。",
+        requiredCourses: [
+          "基礎素描、色彩學、藝術概論、臺灣與中國美術史、西洋美術史（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "油畫創作、水墨創作、版畫與複合媒材、雕塑與空間裝置、視覺傳達設計、藝術策展實務等"
+        ]
+      },
+      {
+        id: 17,
+        name: "音樂專長",
+        dept: "音樂學系",
+        college: "人文社會學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "17.音樂學系-音樂專長課程.pdf",
+        vec: [6, 3, 10, 5, 4, 3],
+        whatItDoes: "修習和聲學、曲式學、中西音樂史、視唱聽寫、合奏／合唱排練與數位音樂製作等理論與展演課程。",
+        direction: "培養音樂理論分析、舞台展演協作、數位音效編曲及音樂藝術行政推廣能力。",
+        futureCareer: "表演藝術團體與音樂廳行政企劃、數位配樂與音效製作人、音樂才藝教學與藝術推廣工作者。",
+        teacherNote: "主副修術科與合奏課程需具備基礎樂理與樂器演奏能力（依音樂系選課規定辦理）。",
+        requiredCourses: [
+          "和聲學、音樂史、視唱聽寫、合奏／合唱實務（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "數位音樂與編曲製作、藝術行政與劇場管理、世界音樂導論、指揮法、室內樂等"
+        ]
+      },
+      {
+        id: 18,
+        name: "文化創意產業設計與營運專長",
+        dept: "文化創意產業設計與營運學系",
+        college: "管理學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "18.文化創意產業設計與營運學系-文化創意產業設計與營運專長課程.pdf",
+        vec: [5, 3, 9, 5, 9, 5],
+        whatItDoes: "修習文化創意產業概論、設計思考、品牌行銷與企劃、工藝與商品設計、智慧財產權與文創場域營運管理。",
+        direction: "兼具「美學設計力」與「商業營運力」，將文化元素轉化為具市場價值的品牌與體驗商品。",
+        futureCareer: "品牌行銷與活動策展企劃、文創商品設計師、觀光遊憩與場館營運經理、新創團隊產品經理（PM）。",
+        teacherNote: "橫跨設計創作與商業管理，特別適合喜歡企劃提案、品牌經營與設計實作的同學。",
+        requiredCourses: [
+          "文化創意產業概論、設計思考與方法、行銷管理、文化資產與創意轉化（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "品牌策略與視覺識別、活動策展與專案管理、文創商品開發、智慧財產權法規、數位行銷與社群經營等"
+        ]
+      },
+      {
+        id: 19,
+        name: "智慧商務與企業永續專長",
+        dept: "國際企業學系",
+        college: "管理學院",
+        creditInfo: "總學分至少 35 學分",
+        pdfFileName: "19.國際企業學系-智慧商務與企業永續專長課程.pdf",
+        vec: [2, 6, 2, 5, 10, 9],
+        whatItDoes: "修習經濟學、會計學、財務管理、國際企業管理、跨境電子商務、商業數據分析與 ESG 企業永續治理。",
+        direction: "培養全球商業視野、數位轉型商務模式分析及企業 ESG 永續策略規劃的現代管理人才。",
+        futureCareer: "企業儲備幹部（MA）、ESG 永續管理師、跨境電商與數位行銷分析師、金融與國際貿易專案經理。",
+        teacherNote: "將管理學院商管核心與不分系 AI 數據分析結合，打造搶手的「AI + 商業永續」雙核人才。",
+        requiredCourses: [
+          "經濟學、會計學、管理學、國際企業管理、財務管理（依系所當學年架構修習）"
+        ],
+        electiveCourses: [
+          "企業永續發展與ESG實務、跨境電子商務、商業大數據分析、國際行銷學、供應鏈管理等"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 10 題多維度職業性向評估量表（Holland RIASEC 六型 × 餘弦向量相似度）
+    // =========================================================================
+    const riasecMeta = [
+      { key: "R", name: "R 實作與工程型", desc: "喜歡動手操作儀器、硬體設備、實驗或體能技術，解決具體技術問題", color: "bg-emerald-600" },
+      { key: "I", name: "I 研究與分析型", desc: "擅長邏輯推理、程式演算法、數據分析與探究事物背後的科學原理", color: "bg-[#003366]" },
+      { key: "A", name: "A 藝術與創意型", desc: "重視美感視覺、數位互動、文字音樂創作與跳脫框架的創意發想", color: "bg-amber-500" },
+      { key: "S", name: "S 社會與助人型", desc: "樂於傾聽陪伴、教學引導、心理支持或關注兒童與特殊族群福祉", color: "bg-rose-600" },
+      { key: "E", name: "E 企業與領導型", desc: "喜歡團隊領導、品牌行銷、企劃提案、商業營運與推動專案落地", color: "bg-indigo-600" },
+      { key: "C", name: "C 事務與制度型", desc: "講求條理規範、制度規劃、政策行政、數據精確度與系統化管理", color: "bg-slate-600" }
+    ];
+
+    const quizQuestions = [
+      {
+        dimension: "問題解決直覺",
+        question: "團隊接到一個全新的跨領域專題時，你最自然會主動認領哪一塊工作？",
+        optionA: {
+          text: "拆解問題邏輯、寫程式測試技術架構，或動手操作實驗與設備找出解方",
+          weights: [3, 3, 0, 0, 0, 1]
+        },
+        optionB: {
+          text: "訪談使用者真實需求、觀察人的互動感受，或構思打動人心的故事與呈現方式",
+          weights: [0, 0, 3, 3, 1, 0]
+        }
+      },
+      {
+        dimension: "資訊處理偏好",
+        question: "面對一份複雜的資料或新知識，哪種學習與思考方式讓你覺得最過癮？",
+        optionA: {
+          text: "透過數學公式、數據模型、系統架構圖或嚴謹的實驗數據去驗證規律",
+          weights: [1, 3, 0, 0, 0, 3]
+        },
+        optionB: {
+          text: "透過閱讀文本案例、社會文化脈絡、心理行為分析或視覺圖像來理解意涵",
+          weights: [0, 1, 2, 3, 1, 0]
+        }
+      },
+      {
+        dimension: "人際互動能量",
+        question: "在人際互動與合作場合中，哪一種角色最能帶給你成就感？",
+        optionA: {
+          text: "擔任傾聽者、教學引導者或陪伴者，幫助孩子、學生或夥伴突破成長瓶頸",
+          weights: [0, 0, 1, 4, 0, 1]
+        },
+        optionB: {
+          text: "擔任專案統籌、策略規劃或對外溝通協調者，帶領團隊達成具體目標",
+          weights: [0, 0, 0, 1, 4, 2]
+        }
+      },
+      {
+        dimension: "創作與產出風格",
+        question: "如果要在學期末交出一份代表作，你更期待自己的作品長什麼樣子？",
+        optionA: {
+          text: "一個能實際運作的軟體系統、自動化裝置、科學實驗報告或精密分析模型",
+          weights: [3, 3, 0, 0, 0, 1]
+        },
+        optionB: {
+          text: "一件具美學與感染力的視覺設計、互動多媒體、表演創作或品牌企劃案",
+          weights: [1, 0, 4, 0, 2, 0]
+        }
+      },
+      {
+        dimension: "規則與彈性取向",
+        question: "在規劃一件事情的執行流程時，你比較傾向哪一種風格？",
+        optionA: {
+          text: "建立清楚的制度規範、法規標準、進度檢核表與資源分配機制，讓一切井然有序",
+          weights: [0, 1, 0, 1, 2, 4]
+        },
+        optionB: {
+          text: "保留高度彈性與想像空間，根據現場變化即時嘗試新點子與跨域混搭玩法",
+          weights: [1, 1, 3, 1, 2, 0]
+        }
+      },
+      {
+        dimension: "理想工作場域",
+        question: "想像畢業後的工作日常，哪一種環境氛圍更吸引你？",
+        optionA: {
+          text: "高科技研發實驗室、軟體開發團隊、工程場域或專業運動與戶外實作空間",
+          weights: [4, 2, 0, 0, 0, 1]
+        },
+        optionB: {
+          text: "學校與文教機構、心理輔導與社福場域、美術館／文化場館或跨國商務辦公室",
+          weights: [0, 0, 2, 3, 3, 2]
+        }
+      },
+      {
+        dimension: "社會議題關注點",
+        question: "看到社會正在發生快速變遷時，你最想用專業去回應哪一類議題？",
+        optionA: {
+          text: "AI 科技創新、智慧製造轉型、環境永續技術或資料科學決策升級",
+          weights: [2, 3, 0, 0, 2, 1]
+        },
+        optionB: {
+          text: "教育公平與特殊需求支持、心理健康促進、本土文化保存或地方創生發展",
+          weights: [0, 1, 2, 4, 1, 1]
+        }
+      },
+      {
+        dimension: "商業與市場敏感度",
+        question: "當你看到一個很棒的點子或技術時，你的第一反應比較接近哪一種？",
+        optionA: {
+          text: "思考它背後的技術原理還能如何優化、精準度能不能再提升",
+          weights: [2, 3, 0, 0, 0, 2]
+        },
+        optionB: {
+          text: "思考它的目標客群是誰、如何包裝成品牌故事、創造商業模式或社會影響力",
+          weights: [0, 0, 2, 1, 4, 1]
+        }
+      },
+      {
+        dimension: "語言與跨文化表達",
+        question: "在日常吸收資訊與表達想法時，你對哪一種媒介更有共鳴？",
+        optionA: {
+          text: "語言文字、外語跨文化交流、文學歷史敘事，或透過音樂與視覺藝術傳遞情感",
+          weights: [0, 0, 4, 2, 1, 0]
+        },
+        optionB: {
+          text: "程式碼、數據圖表、空間地圖、工程藍圖或結構化的政策企劃書",
+          weights: [2, 3, 0, 0, 1, 3]
+        }
+      },
+      {
+        dimension: "長期職涯價值觀",
+        question: "回顧大學四年的成長，你最希望自己累積出哪一種核心競爭力？",
+        optionA: {
+          text: "成為具備「硬核技術／科學／數據分析力」的跨領域工程或數理研發專才",
+          weights: [3, 4, 0, 0, 0, 1]
+        },
+        optionB: {
+          text: "成為具備「人文關懷／設計美學／組織營運力」的教育、文化或商管領導專才",
+          weights: [0, 0, 2, 3, 3, 2]
+        }
+      }
+    ];
+
+    // 測驗狀態
+    let currentQuestionIndex = 0;
+    let userAnswers = []; // 儲存每題選擇 'A' 或 'B'
+    let recommendedIds = [];
+
+    const quizStartView = document.getElementById("quizStartView");
+    const quizQuestionView = document.getElementById("quizQuestionView");
+    const quizResultView = document.getElementById("quizResultView");
+    const quizRestartTopBtn = document.getElementById("quizRestartTopBtn");
+
+    function showQuizStage(stage) {
+      quizStartView.classList.toggle("hidden", stage !== "start");
+      quizQuestionView.classList.toggle("hidden", stage !== "question");
+      quizResultView.classList.toggle("hidden", stage !== "result");
+      if (stage === "start") {
+        quizRestartTopBtn.classList.add("hidden");
+        quizRestartTopBtn.classList.remove("inline-flex");
+      } else {
+        quizRestartTopBtn.classList.remove("hidden");
+        quizRestartTopBtn.classList.add("inline-flex");
+      }
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      const total = quizQuestions.length;
+      const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+      document.getElementById("quizStepBadge").textContent = `第 ${currentQuestionIndex + 1} / ${total} 題`;
+      document.getElementById("quizDimensionTag").textContent = `評估維度：${q.dimension}`;
+      document.getElementById("quizProgressPercent").textContent = `${pct}%`;
+      document.getElementById("quizProgressBar").style.width = `${pct}%`;
+      document.getElementById("quizQuestionText").textContent = q.question;
+      document.getElementById("quizOptionAText").textContent = q.optionA.text;
+      document.getElementById("quizOptionBText").textContent = q.optionB.text;
+
+      const prevBtn = document.getElementById("quizPrevBtn");
+      prevBtn.style.visibility = currentQuestionIndex > 0 ? "visible" : "hidden";
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleQuizAnswer(choice) {
+      userAnswers[currentQuestionIndex] = choice;
+      if (currentQuestionIndex + 1 < quizQuestions.length) {
+        currentQuestionIndex += 1;
+        renderQuizQuestion();
+      } else {
+        computeAndRenderQuizResult();
+      }
+    }
+
+    function computeCosineSimilarity(vecA, vecB) {
+      let dot = 0;
+      let normA = 0;
+      let normB = 0;
+      for (let i = 0; i < vecA.length; i++) {
+        dot += vecA[i] * vecB[i];
+        normA += vecA[i] * vecA[i];
+        normB += vecB[i] * vecB[i];
+      }
+      if (normA === 0 || normB === 0) return 0;
+      return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+    }
+
+    function computeAndRenderQuizResult() {
+      // 1. 累計六大維度總分 [R, I, A, S, E, C]
+      const userVec = [0, 0, 0, 0, 0, 0];
+      userAnswers.forEach((ans, idx) => {
+        const q = quizQuestions[idx];
+        const w = ans === "A" ? q.optionA.weights : q.optionB.weights;
+        for (let i = 0; i < 6; i++) {
+          userVec[i] += w[i];
+        }
+      });
+
+      // 2. 找出前三大主導性向代碼
+      const rankedDims = riasecMeta
+        .map((meta, idx) => ({ ...meta, score: userVec[idx] }))
+        .sort((a, b) => b.score - a.score);
+
+      const top3Codes = rankedDims.slice(0, 3).map((d) => d.key).join("-");
+      document.getElementById("quizHollandCode").textContent = top3Codes;
+      document.getElementById("quizProfileTitle").textContent = `你的核心優勢落在「${rankedDims[0].name}」與「${rankedDims[1].name}」`;
+      document.getElementById("quizProfileDesc").textContent = `${rankedDims[0].desc}；同時兼具「${rankedDims[1].name.split(" ")[1]}」特質，建議將不分系 AI 核心課程與下列高度契合的領域專長結合，打造獨特的跨領域競爭優勢。`;
+
+      // 3. 繪製六大維度分佈光譜長條圖
+      const maxDimScore = Math.max(...userVec, 1);
+      document.getElementById("riasecBarsContainer").innerHTML = riasecMeta
+        .map((meta, idx) => {
+          const val = userVec[idx];
+          const widthPct = Math.max(8, Math.round((val / maxDimScore) * 100));
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-800">${meta.name}</span>
+                <span class="font-bold text-slate-500">${val} pt</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${meta.color} rounded-full transition-all duration-500" style="width: ${widthPct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // 4. 計算與 19 個領域專長課表特徵向量的餘弦相似度並排序
+      const scoredSpecialties = specialtiesData
+        .map((spec) => {
+          const sim = computeCosineSimilarity(userVec, spec.vec);
+          const matchPct = Math.min(99, Math.max(65, Math.round(sim * 100)));
+          return { ...spec, matchPct };
+        })
+        .sort((a, b) => b.matchPct - a.matchPct);
+
+      const top3Specs = scoredSpecialties.slice(0, 3);
+      recommendedIds = top3Specs.map((s) => s.id);
+
+      document.getElementById("quizTopMatchesGrid").innerHTML = top3Specs
+        .map((item, idx) => {
+          const rankLabel = idx === 0 ? "最佳契合首選" : idx === 1 ? "高度契合推薦" : "潛力跨域推薦";
+          const badgeClass = idx === 0 ? "bg-[#B8860B] text-white" : "bg-[#003366] text-white";
+          return `
+            <div class="rounded-xl border-2 ${idx === 0 ? "border-[#B8860B] bg-amber-50/30" : "border-slate-200 bg-white"} p-4 flex flex-col justify-between gap-3 shadow-2xs">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${rankLabel}</span>
+                  <span class="text-xs font-black text-[#8B2635]">契合度 ${item.matchPct}%</span>
+                </div>
+                <div class="text-[11px] font-bold text-slate-500">${item.college} · ${item.dept}</div>
+                <h6 class="text-base font-bold text-slate-900 mt-0.5">${item.name}</h6>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.direction}</p>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-700">
+                  <strong class="text-[#003366]">未來出路：</strong>${item.futureCareer}
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-open-modal-id="${item.id}" class="open-course-modal-btn touch-target flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#003366] hover:bg-[#0A3D62] text-white text-xs font-bold transition-colors">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-amber-300"></i>
+                  <span>查看開課明細</span>
+                </button>
+                <a href="${getOfficialPdfHref(item)}" download="${item.pdfFileName}" title="直接下載原始課表 PDF：${item.pdfFileName}" class="touch-target inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">
+                  <i data-lucide="download" class="w-4 h-4 text-[#8B2635]"></i>
+                  <span>PDF</span>
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      bindCourseModalTriggers();
+      showQuizStage("result");
+      renderSpecialties();
+    }
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      userAnswers = [];
+      recommendedIds = [];
+      showQuizStage("question");
+      renderQuizQuestion();
+      renderSpecialties();
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizRestartTopBtn").addEventListener("click", startQuiz);
+    document.getElementById("retakeQuizBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizOptionA").addEventListener("click", () => handleQuizAnswer("A"));
+    document.getElementById("quizOptionB").addEventListener("click", () => handleQuizAnswer("B"));
+    document.getElementById("quizPrevBtn").addEventListener("click", () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex -= 1;
+        renderQuizQuestion();
+      }
+    });
+
+    // =========================================================================
+    // 5. 19 個領域專長卡片與橫向比較總表渲染
+    // =========================================================================
+    const gridEl = document.getElementById("specialtiesGrid");
+    const compareWrapperEl = document.getElementById("specialtiesCompareTableWrapper");
+    const compareBodyEl = document.getElementById("specialtiesCompareBody");
+    const emptyEl = document.getElementById("emptySpecialties");
+    const searchInput = document.getElementById("specialtySearch");
+    const filterButtons = document.querySelectorAll(".college-btn");
+    const specCardModeBtn = document.getElementById("specCardModeBtn");
+    const specCompareModeBtn = document.getElementById("specCompareModeBtn");
+
+    let activeCollege = "all";
+    let searchQuery = "";
+    let specDisplayMode = "card";
+
+    function getCollegeBadgeStyle(college) {
+      switch (college) {
+        case "教育學院":
+          return "bg-blue-50 text-[#003366] border-blue-200";
+        case "人文社會學院":
+          return "bg-amber-50 text-amber-900 border-amber-200";
+        case "理學院":
+          return "bg-emerald-50 text-emerald-900 border-emerald-200";
+        case "管理學院":
+          return "bg-rose-50 text-[#8B2635] border-rose-200";
+        default:
+          return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+    }
+
+    function setSpecDisplayMode(mode) {
+      specDisplayMode = mode;
+      const isCard = mode === "card";
+      gridEl.classList.toggle("hidden", !isCard);
+      compareWrapperEl.classList.toggle("hidden", isCard);
+
+      specCardModeBtn.className = isCard
+        ? "px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#003366] shadow-2xs transition-colors flex items-center gap-1"
+        : "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1";
+
+      specCompareModeBtn.className = !isCard
+        ? "px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#003366] shadow-2xs transition-colors flex items-center gap-1"
+        : "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1";
+
+      updateTableScrollShadows();
+    }
+
+    specCardModeBtn.addEventListener("click", () => setSpecDisplayMode("card"));
+    specCompareModeBtn.addEventListener("click", () => setSpecDisplayMode("table"));
+
+    function renderSpecialties() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = specialtiesData.filter((item) => {
+        const matchesCollege = activeCollege === "all" || item.college === activeCollege;
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.dept.toLowerCase().includes(q) ||
+          item.college.toLowerCase().includes(q) ||
+          item.whatItDoes.toLowerCase().includes(q) ||
+          item.direction.toLowerCase().includes(q) ||
+          item.futureCareer.toLowerCase().includes(q);
+        return matchesCollege && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = "";
+        compareBodyEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      gridEl.innerHTML = filtered
+        .map((item) => {
+          const recRank = recommendedIds.indexOf(item.id);
+          const isRecommended = recRank !== -1;
+          return `
+            <div class="group bg-white rounded-xl border ${isRecommended ? "border-[#B8860B] ring-2 ring-[#B8860B]/20" : "border-slate-200"} p-4 sm:p-5 shadow-2xs hover:border-[#003366] hover:shadow-md transition-all flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${getCollegeBadgeStyle(item.college)}">
+                      ${item.college}
+                    </span>
+                    ${
+                      isRecommended
+                        ? `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#B8860B] text-white">測驗推薦 #${recRank + 1}</span>`
+                        : ""
+                    }
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-400 shrink-0">#${String(item.id).padStart(2, "0")}</span>
+                </div>
+
+                <div>
+                  <div class="text-[11px] font-semibold text-slate-500">${item.dept} · ${item.creditInfo}</div>
+                  <h3 class="text-base font-bold text-slate-900 group-hover:text-[#003366] transition-colors leading-snug mt-0.5">
+                    ${item.name}
+                  </h3>
+                </div>
+
+                <div class="space-y-2 text-xs leading-relaxed border-t border-slate-100 pt-2.5">
+                  <div>
+                    <span class="font-bold text-slate-800">課程在學什麼：</span>
+                    <span class="text-slate-600">${item.whatItDoes}</span>
+                  </div>
+                  <div>
+                    <span class="font-bold text-[#003366]">核心培養方向：</span>
+                    <span class="text-slate-700">${item.direction}</span>
+                  </div>
+                  <div>
+                    <span class="font-bold text-[#8B2635]">未來志向出路：</span>
+                    <span class="text-slate-700">${item.futureCareer}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                <button type="button" data-open-modal-id="${item.id}"
+                   class="open-course-modal-btn touch-target flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-[#003366] hover:bg-[#0A3D62] text-white text-xs font-bold transition-colors shadow-2xs">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-amber-300"></i>
+                  <span>查看開課科目表</span>
+                </button>
+                <a href="${getOfficialPdfHref(item)}" download="${item.pdfFileName}" title="直接下載原始課表 PDF：${item.pdfFileName}"
+                   class="touch-target inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">
+                  <i data-lucide="download" class="w-4 h-4 text-[#8B2635]"></i>
+                  <span>下載 PDF</span>
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      compareBodyEl.innerHTML = filtered
+        .map((item) => {
+          const recRank = recommendedIds.indexOf(item.id);
+          const isRecommended = recRank !== -1;
+          return `
+            <tr class="${isRecommended ? "bg-amber-50/60" : "hover:bg-slate-50/80"}">
+              <td class="py-3.5 px-3 text-center font-bold text-slate-500">
+                #${String(item.id).padStart(2, "0")}
+              </td>
+              <td class="py-3.5 px-3.5 font-bold text-slate-900">
+                <div>${item.name}</div>
+                <div class="text-[11px] font-medium text-[#003366] mt-0.5">${item.creditInfo}</div>
+                ${
+                  isRecommended
+                    ? `<span class="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#B8860B] text-white">測驗推薦第 ${recRank + 1} 名</span>`
+                    : ""
+                }
+              </td>
+              <td class="py-3.5 px-3">
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded border ${getCollegeBadgeStyle(item.college)}">
+                  ${item.college}
+                </span>
+              </td>
+              <td class="py-3.5 px-3.5 text-slate-700 leading-relaxed">${item.whatItDoes}</td>
+              <td class="py-3.5 px-3.5 text-[#003366] font-semibold leading-relaxed">${item.direction}</td>
+              <td class="py-3.5 px-3.5 text-slate-700 leading-relaxed">${item.futureCareer}</td>
+              <td class="py-3.5 px-3.5 text-center space-y-1.5">
+                <button type="button" data-open-modal-id="${item.id}" class="open-course-modal-btn w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition-colors whitespace-nowrap">
+                  <i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#003366]"></i>
+                  <span>科目明細</span>
+                </button>
+                <a href="${getOfficialPdfHref(item)}" download="${item.pdfFileName}" title="直接下載原始課表 PDF：${item.pdfFileName}" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#003366] hover:bg-[#0A3D62] text-white text-[11px] font-bold transition-colors whitespace-nowrap">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span>下載 PDF</span>
+                </a>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      bindCourseModalTriggers();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 6. 領域專長完整開課科目表彈窗 (Modal)
+    // =========================================================================
+    const courseDetailModal = document.getElementById("courseDetailModal");
+    const modalCollegeBadge = document.getElementById("modalCollegeBadge");
+    const modalCreditSummary = document.getElementById("modalCreditSummary");
+    const modalSpecialtyTitle = document.getElementById("modalSpecialtyTitle");
+    const modalBodyContent = document.getElementById("modalBodyContent");
+    const modalDownloadPdfBtn = document.getElementById("modalDownloadPdfBtn");
+
+    function openCourseDetailModal(specialtyId) {
+      const item = specialtiesData.find((s) => s.id === Number(specialtyId));
+      if (!item) return;
+
+      modalCollegeBadge.textContent = item.college;
+      modalCreditSummary.textContent = item.creditInfo;
+      modalSpecialtyTitle.textContent = item.name;
+      modalDownloadPdfBtn.href = getOfficialPdfHref(item);
+      modalDownloadPdfBtn.setAttribute("download", item.pdfFileName);
+
+      modalBodyContent.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed">
+          <strong>修業與資格備註：</strong>${item.teacherNote}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-[#003366] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+              <span>核心／必修科目清單</span>
+            </h4>
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              ${item.requiredCourses.map((c) => `<li class="flex items-start gap-1.5"><span class="text-[#003366] font-bold">•</span><span>${c}</span></li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-[#8B2635] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>基礎／專業選修科目清單</span>
+            </h4>
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              ${item.electiveCourses.map((c) => `<li class="flex items-start gap-1.5"><span class="text-[#8B2635] font-bold">•</span><span>${c}</span></li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1.5 text-xs">
+          <div><strong class="text-[#003366]">專業職能方向：</strong><span class="text-slate-800">${item.direction}</span></div>
+          <div><strong class="text-[#8B2635]">未來職涯與相關職業：</strong><span class="text-slate-800">${item.futureCareer}</span></div>
+        </div>
+      `;
+
+      courseDetailModal.classList.remove("hidden");
+      courseDetailModal.classList.add("flex");
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function closeCourseDetailModal() {
+      courseDetailModal.classList.add("hidden");
+      courseDetailModal.classList.remove("flex");
+    }
+
+    function bindCourseModalTriggers() {
+      document.querySelectorAll(".open-course-modal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openCourseDetailModal(btn.dataset.openModalId);
+        });
+      });
+    }
+
+    document.getElementById("closeCourseModalBtn").addEventListener("click", closeCourseDetailModal);
+    document.getElementById("closeCourseModalFooterBtn").addEventListener("click", closeCourseDetailModal);
+    courseDetailModal.addEventListener("click", (e) => {
+      if (e.target === courseDetailModal) closeCourseDetailModal();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCollege = btn.dataset.college;
+        filterButtons.forEach((b) => {
+          const isSelected = b.dataset.college === activeCollege;
+          b.className = isSelected
+            ? "college-btn touch-target px-3.5 py-2 rounded-full text-xs font-bold bg-[#003366] text-white shadow-2xs transition-colors whitespace-nowrap shrink-0"
+            : "college-btn touch-target px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0";
+        });
+        renderSpecialties();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderSpecialties();
+    });
+
+    // 初始化
+    syncDefaultViewModesByViewport();
+    renderSpecialties();
+    updateTableScrollShadows();
+
+    window.addEventListener("resize", () => {
+      syncDefaultViewModesByViewport();
+      updateTableScrollShadows();
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
